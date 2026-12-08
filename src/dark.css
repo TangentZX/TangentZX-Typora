@@ -24,10 +24,13 @@
   --tzx-selection: rgba(125, 175, 233, 0.24);
   --tzx-shadow: 0 5px 16px rgba(15, 23, 42, 0.20);
   --tzx-gradient: linear-gradient(110deg, rgba(97, 175, 239, 0.08), rgba(125, 175, 233, 0.06));
-  --tzx-blockquote-gradient-one: radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.17), transparent 34%);
-  --tzx-blockquote-gradient-two: radial-gradient(circle at 92% 18%, rgba(56, 189, 248, 0.10), transparent 38%);
-  --tzx-blockquote-gradient-three: radial-gradient(circle at 62% 110%, rgba(192, 132, 252, 0.09), transparent 40%);
-  --tzx-blockquote-surface: rgba(33, 37, 43, 0.64);
+  --tzx-blockquote-border: #7dafe9;
+  --tzx-blockquote-nested-border: rgba(125, 175, 233, 0.42);
+  --tzx-alert-note: #7dafe9;
+  --tzx-alert-tip: #7ec699;
+  --tzx-alert-important: #c792ea;
+  --tzx-alert-warning: #e8c279;
+  --tzx-alert-caution: #f07178;
   --tzx-table-header-bg: rgba(74, 84, 175, 0.24);
   --tzx-table-header-text: #eef0ff;
   --tzx-table-header-border: rgba(97, 113, 245, 0.34);

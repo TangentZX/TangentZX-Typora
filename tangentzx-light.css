@@ -25,10 +25,13 @@
   --tzx-selection: rgba(82, 108, 254, 0.22);
   --tzx-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
   --tzx-gradient: linear-gradient(110deg, rgba(91, 108, 245, 0.13), rgba(86, 204, 242, 0.10));
-  --tzx-blockquote-gradient-one: radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.14), transparent 34%);
-  --tzx-blockquote-gradient-two: radial-gradient(circle at 92% 18%, rgba(56, 189, 248, 0.10), transparent 38%);
-  --tzx-blockquote-gradient-three: radial-gradient(circle at 62% 110%, rgba(192, 132, 252, 0.09), transparent 40%);
-  --tzx-blockquote-surface: rgba(255, 255, 255, 0.58);
+  --tzx-blockquote-border: #6171f5;
+  --tzx-blockquote-nested-border: rgba(97, 113, 245, 0.42);
+  --tzx-alert-note: #4051b5;
+  --tzx-alert-tip: #047857;
+  --tzx-alert-important: #7c3aed;
+  --tzx-alert-warning: #8a611b;
+  --tzx-alert-caution: #b42318;
   --tzx-table-header-bg: rgba(74, 84, 175, 0.09);
   --tzx-table-header-text: #4a54af;
   --tzx-table-header-border: color-mix(in srgb, #4a54af 30%, transparent);
@@ -106,20 +109,82 @@ body {
 #write ::selection { background: var(--tzx-selection); }
 
 #write blockquote {
-  margin: 1em 0 1.25em;
-  padding: 1.1em 1.4em 1.1em 0.8em;
-  border: 1px solid var(--tzx-glass-border);
-  border-left: 4px solid var(--tzx-nav-accent);
-  border-radius: 11px;
-  background:
-    var(--tzx-blockquote-gradient-one),
-    var(--tzx-blockquote-gradient-two),
-    var(--tzx-blockquote-gradient-three),
-    var(--tzx-blockquote-surface);
-  box-shadow: 0 7px 22px rgba(63, 81, 181, 0.07);
-  color: var(--tzx-text);
+  margin: 1.1em 0 1.25em;
+  padding: 0.2em 0 0.2em 1.2em;
+  border: 0;
+  border-left: 2.5px solid var(--tzx-blockquote-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: color-mix(in srgb, var(--tzx-text) 82%, var(--tzx-text-muted));
 }
 #write blockquote > :last-child { margin-bottom: 0; }
+#write blockquote blockquote {
+  margin: 0.75em 0 0;
+  padding: 0.15em 0 0.15em 1.05em;
+  border-left: 1.5px solid var(--tzx-blockquote-nested-border);
+  color: var(--tzx-text-muted);
+}
+
+#write .md-alert,
+#write blockquote.plugin-callout,
+#write blockquote.plugin-callout[callout-type] {
+  --tzx-alert-accent: var(--tzx-alert-note);
+  --callout-bg-color: transparent;
+  --callout-left-line-color: var(--tzx-alert-accent);
+  margin: 1.1em 0 1.25em;
+  padding: 0.2em 0 0.2em 1.2em;
+  border: 0;
+  border-left: 2.5px solid var(--tzx-alert-accent);
+  border-radius: 0;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  color: color-mix(in srgb, var(--tzx-text) 82%, var(--tzx-text-muted));
+}
+#write .md-alert-note,
+#write blockquote.plugin-callout[callout-type="note"],
+#write blockquote.plugin-callout[callout-type="info"],
+#write blockquote.plugin-callout[callout-type="abstract"],
+#write blockquote.plugin-callout[callout-type="summary"],
+#write blockquote.plugin-callout[callout-type="摘要"] { --tzx-alert-accent: var(--tzx-alert-note); }
+#write .md-alert-tip,
+#write blockquote.plugin-callout[callout-type="tip"],
+#write blockquote.plugin-callout[callout-type="hint"],
+#write blockquote.plugin-callout[callout-type="success"],
+#write blockquote.plugin-callout[callout-type="check"],
+#write blockquote.plugin-callout[callout-type="done"] { --tzx-alert-accent: var(--tzx-alert-tip); }
+#write .md-alert-important,
+#write blockquote.plugin-callout[callout-type="important"],
+#write blockquote.plugin-callout[callout-type="example"] { --tzx-alert-accent: var(--tzx-alert-important); }
+#write .md-alert-warning,
+#write blockquote.plugin-callout[callout-type="warning"],
+#write blockquote.plugin-callout[callout-type="attention"],
+#write blockquote.plugin-callout[callout-type="question"],
+#write blockquote.plugin-callout[callout-type="注意"] { --tzx-alert-accent: var(--tzx-alert-warning); }
+#write .md-alert-caution,
+#write blockquote.plugin-callout[callout-type="caution"],
+#write blockquote.plugin-callout[callout-type="danger"],
+#write blockquote.plugin-callout[callout-type="error"],
+#write blockquote.plugin-callout[callout-type="failure"],
+#write blockquote.plugin-callout[callout-type="bug"],
+#write blockquote.plugin-callout[callout-type="警示"] { --tzx-alert-accent: var(--tzx-alert-caution); }
+#write .md-alert > :last-child,
+#write blockquote.plugin-callout > :last-child { margin-bottom: 0; }
+#write .md-alert .md-alert-text {
+  background: transparent;
+  color: var(--tzx-alert-accent);
+}
+#write blockquote.plugin-callout > p:first-child {
+  margin: 0 0 0.45em;
+  padding: 0;
+  background: transparent;
+  color: var(--tzx-alert-accent);
+}
+#write blockquote.plugin-callout > p:first-child::before,
+#write blockquote.plugin-callout > p:first-child > span:first-child {
+  color: var(--tzx-alert-accent);
+}
 
 #write :not(pre) > code {
   font-family: var(--tzx-code-font);
@@ -161,7 +226,16 @@ body {
 #write th,
 #write td { min-width: 0; padding: 0.72rem 0.85rem; border-right: 1px solid var(--tzx-border); border-bottom: 1px solid color-mix(in srgb, var(--tzx-text) 8%, transparent); overflow-wrap: anywhere; }
 #write th { border-bottom-color: var(--tzx-table-header-border); background: var(--tzx-table-header-bg); color: var(--tzx-table-header-text); font-weight: 700; }
-#write tbody tr:nth-child(even) { background: var(--tzx-table-row-alt); }
+/* Keep row backgrounds inside the rounded table without clipping editor controls. */
+#write table > :is(thead, tbody, tfoot) > tr { background: transparent; }
+#write table > tbody > tr > td { background: transparent; }
+#write table > tbody > tr:nth-child(even) > td { background: var(--tzx-table-row-alt); }
+#write table > thead > tr:first-child > th:first-child { border-top-left-radius: 9px; }
+#write table > thead > tr:first-child > th:last-child { border-top-right-radius: 9px; }
+#write table > tbody:last-child > tr:last-child > td:first-child,
+#write table > thead:only-child > tr:last-child > th:first-child { border-bottom-left-radius: 9px; }
+#write table > tbody:last-child > tr:last-child > td:last-child,
+#write table > thead:only-child > tr:last-child > th:last-child { border-bottom-right-radius: 9px; }
 #write tr:last-child td { border-bottom: 0; }
 #write th:last-child,
 #write td:last-child { border-right: 0; }
