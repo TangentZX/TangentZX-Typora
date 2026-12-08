@@ -230,12 +230,17 @@ body {
 .file-node-content.active::before,
 .outline-item-active::before { content: ""; position: absolute; inset: 4px auto 4px 0; width: 3px; border-radius: 3px; background: var(--tzx-nav-accent); }
 .outline-label { line-height: 1.45; }
+#typora-sidebar #outline-content .outline-item {
+  height: auto;
+  white-space: normal;
+}
 #typora-sidebar #outline-content .outline-label {
-  overflow: hidden;
+  display: inline;
   font-size: 13px;
   line-height: 1.45;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 #typora-sidebar #outline-content .outline-label * { font-size: inherit; line-height: inherit; }
 #typora-sidebar #outline-content .outline-item-wrapper.outline-h1 > .outline-item > .outline-label { font-size: 13px; font-weight: 500; }
